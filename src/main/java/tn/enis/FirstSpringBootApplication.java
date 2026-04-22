@@ -31,23 +31,9 @@ public class FirstSpringBootApplication implements CommandLineRunner {
 	@Override
 	public void run(String... args) throws Exception {
 		
-	/*	//1. rib= 1 --> le compte et le client
-		Compte cp4 = compteRepository.findById(1).get();
-		System.out.println(cp4.toString());
-		System.out.println(cp4.getClient());
-		System.out.println("---------------------------");
-		//2. cin="053" --> le client et le compte
-		
-		Client clt4 = clientRepository.findById("053").get();
-		System.out.println(clt4);
-		// choix1 relation unidirectionnelle --> requete de jointure
-		System.out.println("choix 1 ="+compteRepository.findByClientCin("053"));
-		//choix2 : relation bidirectionnelle
-		System.out.println("choix 2 ="+ clt4.getComptes());
-		
-	/*	Client clt1 = new Client("053", "Mnif", "Ahmed");
+		Client clt1 = new Client("053", "Mnif", "Ahmed", null);
 		clientRepository.save(clt1);
-		Client clt2 = new Client("087", "Siala", "Mariam");
+		Client clt2 = new Client("087", "Siala", "Mariam", null);
 		clientRepository.save(clt2);
 	
 		Compte c1 = new Compte(100, clt1);
@@ -56,7 +42,6 @@ public class FirstSpringBootApplication implements CommandLineRunner {
 		compteRepository.save(c2);
 		Compte c3 = new Compte(1000, clt2);
 		compteRepository.save(c3);
-		*/
 
 	}
 
