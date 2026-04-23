@@ -12,13 +12,17 @@ import tn.enis.entity.Compte;
 import tn.enis.service.ClientService;
 import tn.enis.service.CompteService;
 
-@RequiredArgsConstructor   
 @Controller
 @RequestMapping("/comptes")
 public class CompteController {
 
     private final CompteService compteService;
     private final ClientService clientService;
+
+    public CompteController(CompteService compteService, ClientService clientService) {
+        this.compteService = compteService;
+        this.clientService = clientService;
+    }
 
     @GetMapping
     public String index(Model model) {

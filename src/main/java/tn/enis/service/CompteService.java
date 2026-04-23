@@ -9,12 +9,15 @@ import lombok.RequiredArgsConstructor;
 import tn.enis.dao.CompteRepository;
 import tn.enis.entity.Compte;
 
-@RequiredArgsConstructor
 @Transactional
 @Service
 public class CompteService {
 
     private final CompteRepository compteRepository;  // ✅ plus de = null
+
+    public CompteService(CompteRepository compteRepository) {
+        this.compteRepository = compteRepository;
+    }
 
     public void save(Compte compte) {
         compteRepository.save(compte);

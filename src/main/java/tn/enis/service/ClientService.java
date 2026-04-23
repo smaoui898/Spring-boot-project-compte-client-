@@ -9,12 +9,15 @@ import lombok.RequiredArgsConstructor;
 import tn.enis.dao.ClientRepository;
 import tn.enis.entity.Client;
 
-@RequiredArgsConstructor   // ← génère un constructeur avec les champs final
 @Transactional
 @Service
 public class ClientService {
 
     private final ClientRepository clientRepository;  
+
+    public ClientService(ClientRepository clientRepository) {
+        this.clientRepository = clientRepository;
+    }
 
     public void save(Client client) {
         clientRepository.save(client);

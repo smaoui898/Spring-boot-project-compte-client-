@@ -12,12 +12,15 @@ import tn.enis.dto.ClientAutocompleteDto;
 import tn.enis.entity.Client;
 import tn.enis.service.ClientService;
 
-@RequiredArgsConstructor
 @Controller
 @RequestMapping("/clients")
 public class ClientController {
 
     private final ClientService clientService;
+
+    public ClientController(ClientService clientService) {
+        this.clientService = clientService;
+    }
 
     @GetMapping
     public String index(Model model) {
